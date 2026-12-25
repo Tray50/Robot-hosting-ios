@@ -33,6 +33,20 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
 .panel,.stat{box-shadow:0 0 20px color-mix(in srgb,var(--purple) 16%,transparent)}
 .swatch{cursor:pointer;transition:transform .15s,box-shadow .15s}.swatch:focus,.swatch.selected{outline:3px solid var(--pink);outline-offset:3px;box-shadow:0 0 14px var(--purple);transform:scale(1.08)}
 
+
+/* Complete accent propagation: remove fixed purple styling from every UI surface */
+:root{--accent-glow:color-mix(in srgb,var(--purple) 55%,transparent);--accent-deep:color-mix(in srgb,var(--purple) 24%,#08030e);--accent-line:color-mix(in srgb,var(--purple) 78%,white 8%)}
+#app{background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--purple) 20%,#08030e) 0%,#08030e 56%,#030207 100%)!important}
+.gear,.start,.small,.nav,.nav button,.nav .ni,.panel,.stat,.field,.primary,.row{border-color:var(--purple)!important}
+.gear,.start,.small,.nav,.nav button,.nav .ni,.panel,.stat,.play,.small .symbol{box-shadow:0 0 16px var(--accent-glow),inset 0 0 14px color-mix(in srgb,var(--purple) 22%,transparent)!important}
+.start,.small,.nav button,.nav button:nth-child(2){background:linear-gradient(135deg,var(--accent-deep),#08040e 75%)!important}
+.nav button:nth-child(2),.nav .active{border-color:var(--pink)!important;color:var(--pink)!important}
+.play,.small .symbol,.nav .ni,.chev,.eyebrow,.start-copy small{color:var(--pink)!important}
+.primary{background:linear-gradient(100deg,color-mix(in srgb,var(--purple) 75%,#08030e),var(--purple))!important;box-shadow:0 0 16px var(--accent-glow)!important}
+.panel,.stat{background:linear-gradient(145deg,var(--accent-deep),#090510)!important}
+.field{box-shadow:0 0 8px color-mix(in srgb,var(--purple) 25%,transparent)!important}
+.hero-art{filter:hue-rotate(var(--art-hue,0deg)) saturate(1.15)}
+.swatch.selected{outline-color:var(--pink)!important;box-shadow:0 0 16px var(--purple)!important}
 </style></head><body><main id="app">
 <header class="top"><button class="gear" id="quickSettings" aria-label="Settings">⚙</button></header>
 <section id="home" class="view show"><div class="hero-art"></div><div class="actions"><button class="start" id="startBtn"><span class="play" id="playIcon">▶</span><span class="start-copy"><b id="startText">Start Robot</b><small>Activate your trading robot</small></span><span class="chev">›</span></button><div class="twins"><button class="small" id="quotesBtn"><span class="symbol">❞</span>Quotes<span class="chev">›</span></button><button class="small" id="removeBtn"><span class="symbol">▤</span>Remove<span class="chev">›</span></button></div></div></section>
@@ -49,8 +63,8 @@ function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remo
 $('navHome').onclick=()=>show('home');$('navAppearance').onclick=()=>show('appearance');$('navMetaTrader').onclick=()=>show('profile');$('quickSettings').onclick=()=>show('appearance');$('quotesBtn').onclick=()=>show('quotes');$('removeBtn').onclick=()=>show('remove');$('backHome').onclick=()=>show('home');
 $('startBtn').onclick=()=>{running=!running;$('startText').textContent=running?'Robot Ready':'Start Robot';$('playIcon').textContent=running?'Ⅱ':'▶';};
 $('connectBtn').onclick=()=>alert('Connection service is not configured yet. Your details have not been sent.');
-const accentPink={'#a600ff':'#df35ff','#0ea5e9':'#67d5ff','#10b981':'#6ee7b7','#f43f5e':'#fda4af','#f59e0b':'#fcd34d'};
-document.querySelectorAll('[data-accent]').forEach(b=>b.onclick=()=>{const c=b.dataset.accent;document.documentElement.style.setProperty('--purple',c);document.documentElement.style.setProperty('--pink',accentPink[c]||c);document.querySelectorAll('[data-accent]').forEach(s=>s.classList.toggle('selected',s===b));});
+const accentPink={'#a600ff':'#df35ff','#0ea5e9':'#67d5ff','#10b981':'#6ee7b7','#f43f5e':'#fda4af','#f59e0b':'#fcd34d'};const accentHue={'#a600ff':'0deg','#0ea5e9':'125deg','#10b981':'210deg','#f43f5e':'-35deg','#f59e0b':'-105deg'};
+document.querySelectorAll('[data-accent]').forEach(b=>b.onclick=()=>{const c=b.dataset.accent;document.documentElement.style.setProperty('--purple',c);document.documentElement.style.setProperty('--pink',accentPink[c]||c);document.documentElement.style.setProperty('--art-hue',accentHue[c]||'0deg');document.querySelectorAll('[data-accent]').forEach(s=>s.classList.toggle('selected',s===b));});
 $('wallpaper').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{$('app').style.backgroundImage='linear-gradient(#05030a99,#05030acc),url('+reader.result+')';$('app').style.backgroundSize='cover';};reader.readAsDataURL(f);};
 $('clearWallpaper').onclick=()=>{$('app').style.backgroundImage='';$('wallpaper').value='';};
 </script></body></html>
