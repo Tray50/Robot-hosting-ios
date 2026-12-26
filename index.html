@@ -236,6 +236,35 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
   #home .start,#home .small{height:66px!important;min-height:66px!important}
   #home .start .play,#home .small .symbol{width:28px!important;height:28px!important;min-width:28px!important;flex-basis:28px!important}
 }
+
+/* Minimal icon-and-label controls: remove the button bubbles */
+#home .start,#home .small{
+  height:auto!important;min-height:0!important;
+  padding:4px 2px!important;gap:5px!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  background:transparent!important;background-color:transparent!important;
+  border:0!important;border-radius:0!important;
+  box-shadow:none!important;outline:0!important;
+  color:var(--text)!important;
+}
+#home .start .play,#home .small .symbol{
+  width:30px!important;height:30px!important;min-width:30px!important;
+  flex:0 0 30px!important;font-size:19px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:transparent!important;background-color:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#home .start-copy{display:block!important;flex:0 1 auto!important;min-width:0!important;text-align:center!important}
+#home .start-copy b{display:block!important;font-size:11px!important;white-space:nowrap!important}
+#home .start-copy small,#home .start .chev,#home .small .chev{display:none!important}
+#home .small{font-size:11px!important;white-space:nowrap!important}
+#home .twins{display:contents!important}
+#home .start:focus-visible,#home .small:focus-visible{outline:1px solid var(--purple)!important;outline-offset:4px!important}
+@media(max-width:360px){
+  #home .start .play,#home .small .symbol{width:27px!important;height:27px!important;min-width:27px!important;flex-basis:27px!important;font-size:17px!important}
+}
+
 </style></head><body><main id="app">
 <header class="top"><button class="gear" id="quickSettings" aria-label="Settings">⚙</button></header>
 <section id="home" class="view show"><div class="hero-art"></div><div class="actions"><button class="start" id="startBtn"><span class="play" id="playIcon">▶</span><span class="start-copy"><b id="startText">Start Robot</b><small>Activate your trading robot</small></span><span class="chev">›</span></button><div class="twins"><button class="small" id="quotesBtn"><span class="symbol">❞</span>Quotes<span class="chev">›</span></button><button class="small" id="removeBtn"><span class="symbol">▤</span>Remove<span class="chev">›</span></button></div><button class="add-robot" id="addRobotBtn"><span class="plus">+</span>ADD ROBOT</button></div></section>
