@@ -372,6 +372,35 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
 #home .start-copy b{margin:0!important;padding:0!important}
 #home #quotesBtn,#home #removeBtn{align-items:center!important}
 
+
+/* Final fix: make START use the exact same compact control layout and label sizing as QUOTES and REMOVE */
+#home .actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:center!important;gap:7px!important}
+#home .twins{display:contents!important}
+#home .start,#home .small{
+  width:100%!important;min-width:0!important;height:68px!important;min-height:68px!important;
+  box-sizing:border-box!important;padding:8px 6px!important;gap:9px!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+  border-radius:999px!important;font-family:inherit!important;font-size:14px!important;
+  line-height:1.15!important;font-weight:750!important;letter-spacing:normal!important;text-transform:none!important;
+}
+#home .start-copy{display:contents!important}
+#home #startText,#home #quotesBtn,#home #removeBtn{
+  font-family:inherit!important;font-size:14px!important;font-weight:750!important;
+  line-height:1.15!important;letter-spacing:normal!important;text-transform:none!important;white-space:nowrap!important;
+}
+#home .start-copy small,#home .start .chev,#home .small .chev{display:none!important}
+#home .start .play,#home .small .symbol{
+  width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  flex:0 0 42px!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;
+}
+#home .small .quote-arrows{font-size:25px!important}
+#home .small .bin-symbol svg{width:27px!important;height:27px!important}
+@media(max-width:360px){
+ #home .start,#home .small{height:64px!important;min-height:64px!important;padding:7px 4px!important;gap:5px!important;font-size:13px!important}
+ #home #startText,#home #quotesBtn,#home #removeBtn{font-size:13px!important}
+ #home .start .play,#home .small .symbol{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;flex-basis:38px!important}
+}
+
 </style></head><body><main id="app">
 <header class="top"><button class="gear" id="quickSettings" aria-label="Settings">⚙</button></header>
 <section id="home" class="view show"><div class="hero-art"></div><div class="actions"><button class="start" id="startBtn"><span class="play" id="playIcon">▶</span><span class="start-copy"><b id="startText">Start</b><small>Activate your trading robot</small></span><span class="chev">›</span></button><div class="twins"><button class="small" id="quotesBtn"><span class="symbol quote-arrows" aria-hidden="true">↓↑</span>Quotes<span class="chev">›</span></button><button class="small" id="removeBtn"><span class="symbol bin-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></span>Remove<span class="chev">›</span></button></div><button class="add-robot" id="addRobotBtn"><span class="plus">+</span>ADD ROBOT</button></div></section>
