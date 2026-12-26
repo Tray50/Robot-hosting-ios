@@ -147,6 +147,61 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
   #home .small .symbol{width:32px!important;height:32px!important;flex-basis:32px!important;font-size:19px!important}
 }
 
+
+/* Home artwork frame and bottom action bubbles */
+#home{position:relative;min-height:690px!important}
+#home .hero-art{
+  height:540px!important;aspect-ratio:auto!important;
+  margin:18px 0 0!important;border:2px solid var(--purple)!important;
+  border-radius:30px!important;overflow:hidden!important;
+  background-size:100% 100%,96% auto!important;
+  background-position:center center,center center!important;
+  background-repeat:no-repeat!important;
+  box-shadow:0 0 10px var(--purple),0 0 24px var(--accent-glow),0 0 42px color-mix(in srgb,var(--purple) 38%,transparent),inset 0 0 18px color-mix(in srgb,var(--purple) 22%,transparent)!important;
+  filter:none!important;
+}
+#home .actions{
+  position:absolute!important;top:454px!important;left:12px!important;right:12px!important;
+  margin:0!important;transform:none!important;z-index:4;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:8px!important;
+}
+#home .start,#home .small{
+  width:100%!important;max-width:none!important;height:82px!important;min-height:82px!important;
+  padding:8px 4px!important;gap:5px!important;border:1.5px solid var(--purple)!important;
+  border-radius:20px!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;text-align:center!important;
+  background:linear-gradient(145deg,var(--accent-deep),#08040eeb 78%)!important;
+  color:var(--pink)!important;
+  box-shadow:0 0 10px var(--accent-glow),inset 0 0 12px color-mix(in srgb,var(--purple) 18%,transparent)!important;
+}
+#home .start .play,#home .small .symbol{
+  width:34px!important;height:34px!important;min-width:34px!important;flex:0 0 34px!important;
+  margin:0!important;border:1.5px solid var(--pink)!important;border-radius:50%!important;
+  display:grid!important;place-items:center!important;font-size:18px!important;
+  color:var(--pink)!important;box-shadow:0 0 12px var(--accent-glow)!important;
+}
+#home .start-copy{display:block!important;min-width:0!important;flex:0 0 auto!important}
+#home .start-copy b{display:block!important;font-size:12px!important;line-height:1.15!important;white-space:nowrap!important}
+#home .start-copy small,#home .start .chev,#home .small .chev{display:none!important}
+#home .twins{display:contents!important}
+#home .small{font-size:12px!important;line-height:1.15!important;font-weight:750!important}
+#home .add-robot{
+  position:absolute!important;top:112px!important;left:4px!important;right:4px!important;
+  width:calc(100% - 8px)!important;margin:0!important;
+}
+@media(max-height:740px){
+  #home .hero-art{height:510px!important}
+  #home .actions{top:424px!important}
+  #home .add-robot{top:112px!important}
+}
+@media(max-width:360px){
+  #home .actions{left:8px!important;right:8px!important;gap:5px!important}
+  #home .start,#home .small{height:78px!important;min-height:78px!important;padding:6px 2px!important}
+  #home .start-copy b,#home .small{font-size:11px!important}
+  #home .start .play,#home .small .symbol{width:30px!important;height:30px!important;min-width:30px!important;flex-basis:30px!important}
+}
+
 </style></head><body><main id="app">
 <header class="top"><button class="gear" id="quickSettings" aria-label="Settings">⚙</button></header>
 <section id="home" class="view show"><div class="hero-art"></div><div class="actions"><button class="start" id="startBtn"><span class="play" id="playIcon">▶</span><span class="start-copy"><b id="startText">Start Robot</b><small>Activate your trading robot</small></span><span class="chev">›</span></button><div class="twins"><button class="small" id="quotesBtn"><span class="symbol">❞</span>Quotes<span class="chev">›</span></button><button class="small" id="removeBtn"><span class="symbol">▤</span>Remove<span class="chev">›</span></button></div><button class="add-robot" id="addRobotBtn"><span class="plus">+</span>ADD ROBOT</button></div></section>
