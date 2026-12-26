@@ -127,7 +127,7 @@ function applyRobotProfile(robot){
 async function verifyRobotLicense(key){
   const response=await fetch(ROBOT_API+'/license/'+encodeURIComponent(key));
   const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.detail||'That license key is not valid.');
+  if(!response.ok || !data || !data.id || !data.license_key || data.license_key.toUpperCase()!==key.trim().toUpperCase())throw new Error((data&&data.detail)||'Invalid license key. Generate a key in the Robot Hosting Portal.');
   applyRobotProfile(data);
   try{localStorage.setItem('robotHostingLicenseKey',key)}catch(e){}
   licenseError.textContent='';
