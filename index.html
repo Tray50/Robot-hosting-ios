@@ -83,6 +83,25 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
 #home .hero-art{height:390px!important;aspect-ratio:auto!important;background-size:100% 100%,82% auto!important;background-position:center top,center top!important;background-repeat:no-repeat!important}
 #home .actions{margin-top:10px!important;transform:none!important}
 @media(max-height:740px){#home .hero-art{height:340px!important}}
+
+/* Float the three main controls over the robot artwork as compact glassy bubbles */
+#home{position:relative;min-height:540px}
+#home .actions{position:absolute!important;top:232px!important;left:16px!important;right:16px!important;margin:0!important;transform:none!important;z-index:4;display:flex;flex-direction:column;align-items:center;gap:0}
+#home .start{width:76%!important;max-width:290px;height:50px!important;min-height:50px!important;padding:5px 13px!important;gap:10px!important;border-radius:999px!important;border-width:1px!important;justify-content:center}
+#home .start .play{width:32px!important;height:32px!important;flex-basis:32px!important;font-size:17px!important;border-width:1.5px!important}
+#home .start-copy{flex:0 1 auto}
+#home .start-copy b{font-size:15px!important;white-space:nowrap}
+#home .start-copy small{display:none!important}
+#home .start .chev{font-size:20px!important}
+#home .twins{width:82%;max-width:310px;gap:9px!important;margin-top:9px!important}
+#home .small{height:43px!important;min-height:43px!important;padding:4px 10px!important;gap:6px!important;border-radius:999px!important;border-width:1px!important;justify-content:center;font-size:13px!important}
+#home .small .symbol{height:29px!important;width:29px!important;flex-basis:29px!important;font-size:17px!important;border-width:1px!important}
+#home .small .chev{font-size:18px!important}
+#home .add-robot{position:absolute!important;top:420px!important;left:16px!important;width:calc(100% - 32px)!important;margin:0!important}
+@media(max-height:740px){
+  #home .actions{top:200px!important}
+  #home .add-robot{top:370px!important}
+}
 /* Compact home controls v2 - direct base sizing + cache refresh */
 #home .actions{transform:translateY(-30px)!important}
 #home .start{height:76px!important;min-height:76px;padding:9px 17px!important;gap:14px!important;border-radius:34px!important}
