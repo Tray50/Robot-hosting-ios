@@ -631,6 +631,7 @@ async function loadTradingSwitch(){
     if(typeof data.trading_enabled==='boolean'){
       running=data.trading_enabled;
       $('startText').textContent=running?'STOP':'START';$('playIcon').textContent=running?'Ⅱ':'▶';
+      if(running){showTradeBubble();refreshTradeBubble();}
     }
   }catch(error){console.warn('Could not load server trading state:',error);}
 }
