@@ -121,13 +121,15 @@ function applyRobotProfile(robot){
   let card=$('robotIdentity');
   if(!card){card=document.createElement('div');card.id='robotIdentity';card.style.cssText='position:absolute;left:18px;right:18px;bottom:18px;z-index:2;padding:14px 16px;border:1px solid #ffffff44;border-radius:18px;background:linear-gradient(100deg,#09030ddd,#160923bb);backdrop-filter:blur(12px);box-shadow:0 0 24px #a600ff44';hero.appendChild(card);}
   card.innerHTML='<div style="font-size:10px;letter-spacing:.18em;color:#d69aff;font-weight:800">ACTIVE ROBOT</div><div style="font-size:20px;font-weight:850;margin-top:5px">'+String(robot.name||'ROBOT').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div><div style="font-size:10px;color:#d9c8e6;margin-top:4px">'+String(robot.strategy||'SCALPING').replaceAll('_',' ')+'</div>';
-  if(robot.image){const img='url("'+robot.image+'")';hero.style.backgroundImage='linear-gradient(180deg,#03020722 40%,#05030a 100%),'+img;hero.style.backgroundSize='cover';hero.style.backgroundPosition='center';}
+  if(typeof robot.image==='string' && /^(data:image\\/(png|jpeg|jpg|webp|gif);base64,|https:\\/\\/)/i.test(robot.image)){const img='url("'+robot.image+'")';const app=$('app');app.style.backgroundImage='linear-gradient(#05030a55,#05030a88),'+img;app.style.backgroundSize='cover';app.style.backgroundPosition='center';hero.style.backgroundImage='linear-gradient(180deg,#03020722 40%,#05030a88 100%),'+img;hero.style.backgroundSize='cover';hero.style.backgroundPosition='center';}
   window.robotHostingProfile=robot;
 }
 async function verifyRobotLicense(key){
-  const response=await fetch(ROBOT_API+'/license/'+encodeURIComponent(key));
+  const normalizedKey=key.trim().toUpperCase();
+  if(!/^RH-[A-F0-9]{8}-[A-F0-9]{8}$/.test(normalizedKey))throw new Error('Invalid license format. Enter a key generated in the Robot Hosting Portal.');
+  const response=await fetch(ROBOT_API+'/license/'+encodeURIComponent(normalizedKey),{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
   const data=await response.json().catch(()=>({}));
-  if(!response.ok || !data || !data.id || !data.license_key || data.license_key.toUpperCase()!==key.trim().toUpperCase())throw new Error((data&&data.detail)||'Invalid license key. Generate a key in the Robot Hosting Portal.');
+  if(!response.ok || !data || !data.id || !data.license_key || String(data.license_key).toUpperCase()!==normalizedKey)throw new Error((data&&data.detail)||'Invalid license key. Generate a key in the Robot Hosting Portal.');
   applyRobotProfile(data);
   try{localStorage.setItem('robotHostingLicenseKey',key)}catch(e){}
   licenseError.textContent='';
