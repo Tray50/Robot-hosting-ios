@@ -487,9 +487,33 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
  #home .actions #startBtn #startText,#home .actions #quotesBtn .action-label,#home .actions #removeBtn .action-label{font-size:13px!important}
 }
 
+
+/* Powered-by pill sits between the artwork and Add Robot */
+#home .powered-by{
+  position:absolute!important;top:112px!important;left:50%!important;
+  transform:translateX(-50%)!important;z-index:5!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:5px!important;width:max-content!important;max-width:calc(100% - 24px)!important;
+  padding:6px 12px!important;border:1px solid color-mix(in srgb,var(--purple) 58%,transparent)!important;
+  border-radius:999px!important;background:rgba(8,6,14,.78)!important;
+  box-shadow:0 0 10px color-mix(in srgb,var(--purple) 35%,transparent)!important;
+  font-size:9px!important;font-weight:800!important;line-height:1!important;
+  letter-spacing:.09em!important;white-space:nowrap!important;
+}
+#home .powered-by span{color:#fff!important}
+#home .powered-by strong{
+  color:var(--purple)!important;font-weight:900!important;
+  text-shadow:0 0 7px var(--purple),0 0 14px var(--accent-glow)!important;
+}
+#home .add-robot{top:150px!important}
+@media(max-height:740px){
+  #home .powered-by{top:112px!important}
+  #home .add-robot{top:150px!important}
+}
+
 </style></head><body><main id="app">
 <header class="top"><button class="gear" id="quickSettings" aria-label="Settings">⚙</button></header>
-<section id="home" class="view show"><div class="hero-art"></div><div class="actions"><button class="start" id="startBtn"><span class="play" id="playIcon">▶</span><span class="start-copy"><b id="startText">Start</b><small>Activate your trading robot</small></span><span class="chev">›</span></button><div class="twins"><button class="small" id="quotesBtn"><span class="symbol quote-arrows" aria-hidden="true">↓↑</span><span class="action-label">Quotes</span><span class="chev">›</span></button><button class="small" id="removeBtn"><span class="symbol bin-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></span><span class="action-label">Remove</span><span class="chev">›</span></button></div><button class="add-robot" id="addRobotBtn"><span class="plus">+</span>ADD ROBOT</button></div></section>
+<section id="home" class="view show"><div class="hero-art"></div><div class="actions"><button class="start" id="startBtn"><span class="play" id="playIcon">▶</span><span class="start-copy"><b id="startText">Start</b><small>Activate your trading robot</small></span><span class="chev">›</span></button><div class="twins"><button class="small" id="quotesBtn"><span class="symbol quote-arrows" aria-hidden="true">↓↑</span><span class="action-label">Quotes</span><span class="chev">›</span></button><button class="small" id="removeBtn"><span class="symbol bin-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></span><span class="action-label">Remove</span><span class="chev">›</span></button></div><div class="powered-by" aria-label="Powered by AlgoConnect"><span>POWERED BY</span><strong>ALGOCONNECT</strong></div><button class="add-robot" id="addRobotBtn"><span class="plus">+</span>ADD ROBOT</button></div></section>
 <section id="stats" class="view"><div class="pagehead"><div class="eyebrow">PERFORMANCE</div><h1>Stats</h1><div class="sub">Your robot activity at a glance</div></div><div class="statgrid"><div class="stat"><b>R0.00</b><small>Profit today</small></div><div class="stat"><b>0</b><small>Trades today</small></div><div class="stat"><b>0.00%</b><small>Win rate</small></div><div class="stat"><b>R0.00</b><small>Account balance</small></div></div><p class="muted">Statistics will populate when a MetaTrader account and trading service are connected.</p></section>
 <section id="appearance" class="view"><div class="pagehead"><div class="eyebrow">PERSONALISE</div><h1>Appearance</h1><div class="sub">Make your workspace yours</div></div><div class="panel"><b>Accent colour</b><div class="swatches"><button class="swatch" style="background:#a600ff" data-accent="#a600ff"></button><button class="swatch" style="background:#0ea5e9" data-accent="#0ea5e9"></button><button class="swatch" style="background:#10b981" data-accent="#10b981"></button><button class="swatch" style="background:#f43f5e" data-accent="#f43f5e"></button><button class="swatch" style="background:#f59e0b" data-accent="#f59e0b"></button></div><label>Choose your background image</label><input class="field" id="wallpaper" type="file" accept="image/*"><button class="primary" id="clearWallpaper">RESET BACKGROUND</button></div></section>
 <section id="profile" class="view"><div class="pagehead"><div class="eyebrow">YOUR ACCOUNT</div><h1>MetaTrader</h1><div class="sub">Connect and manage your trading account</div></div><div class="panel"><b>Connect MetaTrader 5</b><label>Account login</label><input class="field" placeholder="MT5 account number"><label>Broker server</label><input class="field" placeholder="Broker-Live"><label>Automation key</label><input class="field" type="password" placeholder="Automation key"><button class="primary" id="connectBtn">SAVE CONNECTION DETAILS</button><p class="muted">A secure MT5 connection service is not configured yet. These fields do not send or store credentials.</p></div></section>
