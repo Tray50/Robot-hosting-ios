@@ -265,6 +265,36 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
   #home .start .play,#home .small .symbol{width:27px!important;height:27px!important;min-width:27px!important;flex-basis:27px!important;font-size:17px!important}
 }
 
+
+/* Slightly enlarge the icon-and-label controls */
+#home .start .play,#home .small .symbol{
+  width:36px!important;height:36px!important;min-width:36px!important;
+  flex:0 0 36px!important;font-size:22px!important;
+}
+#home .start-copy b,#home .small{font-size:12px!important}
+@media(max-width:360px){
+  #home .start .play,#home .small .symbol{width:33px!important;height:33px!important;min-width:33px!important;flex-basis:33px!important;font-size:20px!important}
+}
+/* Robot name sits below the robot's chin and follows the selected theme */
+#home #robotIdentity{
+  display:block!important;position:absolute!important;
+  top:265px!important;bottom:auto!important;left:12px!important;right:12px!important;
+  z-index:3!important;padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;backdrop-filter:none!important;text-align:center!important;
+}
+#home #robotIdentity .robot-name-glow{
+  display:inline-block!important;max-width:100%!important;
+  color:var(--purple)!important;font-size:25px!important;line-height:1.15!important;
+  font-weight:900!important;letter-spacing:.04em!important;overflow-wrap:anywhere!important;
+  text-shadow:0 0 5px var(--purple),0 0 12px var(--purple),0 0 24px var(--accent-glow),0 0 38px var(--accent-glow)!important;
+  filter:drop-shadow(0 0 8px var(--accent-glow))!important;
+}
+@media(max-width:360px){
+  #home #robotIdentity{top:250px!important}
+  #home #robotIdentity .robot-name-glow{font-size:22px!important}
+}
+
 </style></head><body><main id="app">
 <header class="top"><button class="gear" id="quickSettings" aria-label="Settings">⚙</button></header>
 <section id="home" class="view show"><div class="hero-art"></div><div class="actions"><button class="start" id="startBtn"><span class="play" id="playIcon">▶</span><span class="start-copy"><b id="startText">Start Robot</b><small>Activate your trading robot</small></span><span class="chev">›</span></button><div class="twins"><button class="small" id="quotesBtn"><span class="symbol">❞</span>Quotes<span class="chev">›</span></button><button class="small" id="removeBtn"><span class="symbol">▤</span>Remove<span class="chev">›</span></button></div><button class="add-robot" id="addRobotBtn"><span class="plus">+</span>ADD ROBOT</button></div></section>
@@ -308,7 +338,7 @@ function applyRobotProfile(robot){
   const hero=$('home').querySelector('.hero-art');
   let card=$('robotIdentity');
   if(!card){card=document.createElement('div');card.id='robotIdentity';card.style.cssText='position:absolute;left:18px;right:18px;bottom:18px;z-index:2;padding:14px 16px;border:1px solid #ffffff44;border-radius:18px;background:linear-gradient(100deg,#09030ddd,#160923bb);backdrop-filter:blur(12px);box-shadow:0 0 24px #a600ff44';hero.appendChild(card);}
-  card.innerHTML='<div style="font-size:10px;letter-spacing:.18em;color:#d69aff;font-weight:800">ACTIVE ROBOT</div><div style="font-size:20px;font-weight:850;margin-top:5px">'+String(robot.name||'ROBOT').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div><div style="font-size:10px;color:#d9c8e6;margin-top:4px">'+String(robot.strategy||'SCALPING').replaceAll('_',' ')+'</div>';
+  card.innerHTML='<div class="robot-name-glow">'+String(robot.name||'ROBOT').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]))+'</div>';
   if(typeof robot.image==='string' && /^(data:image\/(png|jpeg|jpg|webp|gif);base64,|https:\/\/)/i.test(robot.image)){const img='url("'+robot.image+'")';const app=$('app');app.style.backgroundImage='linear-gradient(#05030a55,#05030a88),'+img;app.style.backgroundSize='cover';app.style.backgroundPosition='center';hero.style.backgroundImage='linear-gradient(180deg,#03020722 40%,#05030a88 100%),'+img;hero.style.backgroundSize='cover';hero.style.backgroundPosition='center';}
   window.robotHostingProfile=robot;
 }
