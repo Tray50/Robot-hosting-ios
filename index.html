@@ -125,8 +125,8 @@ function applyRobotProfile(robot){
   window.robotHostingProfile=robot;
 }
 async function verifyRobotLicense(key){
-  const normalizedKey=key.trim().toUpperCase();
-  if(!/^RH-[A-F0-9]{8}-[A-F0-9]{8}$/.test(normalizedKey))throw new Error('Invalid license format. Enter a key generated in the Robot Hosting Portal.');
+  const normalizedKey=String(key||'').replace(/\s+/g,'').toUpperCase();
+  if(!normalizedKey)throw new Error('Please enter your robot license key.');
   const response=await fetch(ROBOT_API+'/license/'+encodeURIComponent(normalizedKey),{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});
   const data=await response.json().catch(()=>({}));
   if(!response.ok || !data || !data.id || !data.license_key || String(data.license_key).toUpperCase()!==normalizedKey)throw new Error((data&&data.detail)||'Invalid license key. Generate a key in the Robot Hosting Portal.');
