@@ -530,13 +530,44 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
   font-size:27px!important;
 }
 
-.analysis-panel{margin-top:14px}.analysis-summary{font-size:12px;color:#cdb6dc;padding:8px 0}.analysis-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #ffffff16}.analysis-symbol{font-weight:750;min-width:78px}.analysis-meta{display:flex;flex-direction:column;gap:3px;flex:1}.analysis-meta small{font-size:11px;color:#b99acb}.analysis-bias{font-size:11px;font-weight:800;letter-spacing:.5px;padding:6px 9px;border-radius:999px;background:#ffffff12}.analysis-buy{color:#6ee7b7;background:#10b98122}.analysis-sell{color:#fda4af;background:#f43f5e22}.analysis-neutral{color:#d8c9e5}</style></head><body><main id="app">
+.analysis-panel{margin-top:14px}.analysis-summary{font-size:12px;color:#cdb6dc;padding:8px 0}.analysis-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid #ffffff16}.analysis-symbol{font-weight:750;min-width:78px}.analysis-meta{display:flex;flex-direction:column;gap:3px;flex:1}.analysis-meta small{font-size:11px;color:#b99acb}.analysis-bias{font-size:11px;font-weight:800;letter-spacing:.5px;padding:6px 9px;border-radius:999px;background:#ffffff12}.analysis-buy{color:#6ee7b7;background:#10b98122}.analysis-sell{color:#fda4af;background:#f43f5e22}.analysis-neutral{color:#d8c9e5}
+.trade-bubble{position:fixed;z-index:9999;right:14px;top:calc(env(safe-area-inset-top) + 76px);width:min(290px,calc(100vw - 28px));border:1px solid var(--purple);border-radius:18px;background:linear-gradient(145deg,#10071bfa,#05030af5);box-shadow:0 0 24px var(--glow),0 12px 35px #0009;backdrop-filter:blur(18px);padding:0;touch-action:none;user-select:none}
+.trade-bubble[hidden]{display:none}
+.trade-bubble-head{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-bottom:1px solid #ffffff18;cursor:move;font-size:11px;font-weight:850;letter-spacing:1px;color:var(--pink)}
+.trade-bubble-head span:last-child{color:#b99acb;font-size:10px;letter-spacing:0}
+.trade-bubble-body{padding:12px 14px 14px;font-size:12px;line-height:1.55;color:#f7edff}
+.trade-bubble-state{font-size:13px;font-weight:850;letter-spacing:.4px;margin-bottom:5px}
+.trade-bubble-pair{color:#d7b7ee;font-weight:750;margin-bottom:7px}
+.trade-bubble-trade{margin-top:8px;padding-top:8px;border-top:1px solid #ffffff18}
+.trade-bubble-trade strong{font-size:13px}
+.trade-bubble-buy{color:#6ee7b7}.trade-bubble-sell{color:#fda4af}
+.trade-bubble-close{border:0;background:transparent;color:#cdb6dc;font-size:18px;line-height:1;padding:0 0 0 10px}
+</style></head><body><main id="app">
 <header class="top"><button class="gear" id="quickSettings" aria-label="Settings">⚙</button></header>
 <section id="home" class="view show"><div class="hero-art"></div><div class="actions"><button class="start" id="startBtn"><span class="play" id="playIcon">▶</span><span class="start-copy"><b id="startText">Start</b><small>Activate your trading robot</small></span><span class="chev">›</span></button><div class="twins"><button class="small" id="quotesBtn"><span class="symbol quote-arrows" aria-hidden="true">↓↑</span><span class="action-label">Quotes</span><span class="chev">›</span></button><button class="small" id="removeBtn"><span class="symbol bin-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></span><span class="action-label">Remove</span><span class="chev">›</span></button></div><div class="powered-by" aria-label="Powered by AlgoConnect"><span>POWERED BY</span><strong>ALGOCONNECT</strong></div><button class="add-robot" id="addRobotBtn"><span class="plus">+</span>ADD ROBOT</button></div></section>
 <section id="stats" class="view"><div class="pagehead"><div class="eyebrow">PERFORMANCE</div><h1>Stats</h1><div class="sub">Your robot activity at a glance</div></div><div class="statgrid"><div class="stat"><b>R0.00</b><small>Profit today</small></div><div class="stat"><b>0</b><small>Trades today</small></div><div class="stat"><b>0.00%</b><small>Win rate</small></div><div class="stat"><b>R0.00</b><small>Account balance</small></div></div><p class="muted">Statistics will populate when a MetaTrader account and trading service are connected.</p></section>
 <section id="appearance" class="view"><div class="pagehead"><div class="eyebrow">PERSONALISE</div><h1>Appearance</h1><div class="sub">Make your workspace yours</div></div><div class="panel"><b>Accent colour</b><div class="swatches"><button class="swatch" style="background:#a600ff" data-accent="#a600ff"></button><button class="swatch" style="background:#0ea5e9" data-accent="#0ea5e9"></button><button class="swatch" style="background:#10b981" data-accent="#10b981"></button><button class="swatch" style="background:#f43f5e" data-accent="#f43f5e"></button><button class="swatch" style="background:#f59e0b" data-accent="#f59e0b"></button></div><label>Choose your background image</label><input class="field" id="wallpaper" type="file" accept="image/*"><button class="primary" id="clearWallpaper">RESET BACKGROUND</button></div></section>
 <section id="profile" class="view"><div class="pagehead"><div class="eyebrow">YOUR ACCOUNT</div><h1>MetaTrader</h1><div class="sub">Connect and monitor your MT5 demo account</div></div><div class="panel"><div class="row"><b>MT5 bridge connection</b><span id="mt5ConnectionState">Not connected</span></div><div id="mt5ConnectionDetails"><p class="muted">Your MT5 terminal will securely register this robot using its license key. Your broker password is never needed in this app.</p></div><button class="primary" id="refreshConnection">CHECK CONNECTION</button><p class="muted">To connect: open MetaTrader 5 on your computer, install the AlgoConnect demo bridge EA, enter your Robot Hosting license key in the EA settings, allow WebRequest to https://algoconnect-api.onrender.com, and enable Algo Trading. This bridge currently supports demo accounts only.</p></div></section>
-<section id="quotes" class="view"><div class="pagehead"><div class="eyebrow">MARKET WATCH</div><h1>Quotes</h1><div class="sub">Your watchlist</div></div><div class="panel"><div class="row"><b>HFM MT5 symbols</b><span id="symbolStatus">Waiting for terminal</span></div><div id="brokerSymbols"><p class="muted">Connect your HFM demo terminal and attach the updated AlgoConnect EA. The full symbol list will appear here automatically.</p></div><button class="primary" id="refreshSymbols">REFRESH SYMBOLS</button><p class="muted">Symbols are read from the connected HFM MT5 server. Availability and trading permissions depend on your account.</p></div><div class="panel"><div class="row"><b>SELECT TRADING PAIR</b><span id="pairStatus">Choose one pair</span></div><p class="muted">Choose the exact HFM symbol from your connected MT5 Market Watch. The EA will scan and trade only this selected symbol.</p><select class="field" id="selectedTradingPair" aria-label="Select trading pair"><option value="">Waiting for broker symbols…</option></select><button class="primary" id="saveTradingPair" type="button">SAVE TRADING PAIR</button></div><div class="panel analysis-panel"><div class="row"><b>LIVE CHART ANALYSIS</b><span id="analysisStatus">Waiting for MT5</span></div><p class="muted">Previous closed H1 candle direction for symbols approved on this robot. This is candle bias, not an AI pattern or confirmed trade signal.</p><div id="analysisSummary" class="analysis-summary">No analysis received yet.</div><div id="analysisItems"><p class="muted">Attach the updated MT5 bridge EA to publish chart analysis.</p></div><button class="primary" id="refreshAnalysis">REFRESH ANALYSIS</button></div></section>
+<section id="quotes" class="view">
+  <div class="pagehead"><div class="eyebrow">ROBOT CONFIGURATION</div><h1>Trading Setup</h1><div class="sub">Choose exactly what your robot is allowed to trade</div></div>
+  <div class="panel">
+    <div class="row"><b>SELECT TRADING PAIR</b><span id="pairStatus">Waiting for MT5</span></div>
+    <p class="muted">Choose any symbol synced from your connected broker's MT5 Market Watch. The robot will trade only the exact symbol saved here.</p>
+    <select class="field" id="selectedTradingPair" aria-label="Select trading pair"><option value="">Waiting for broker symbols…</option></select>
+    <button class="primary" id="saveTradingPair" type="button">SAVE TRADING PAIR</button>
+    <div class="muted" id="symbolStatus" aria-live="polite">Waiting for MT5 symbol sync</div>
+  </div>
+  <div class="panel">
+    <div class="row"><b>LOT SIZE</b><span class="muted">Per trade</span></div>
+    <input class="field" id="lotSize" type="number" inputmode="decimal" min="0.01" max="0.10" step="0.01" value="0.01" aria-label="Lot size">
+    <p class="muted">The broker's minimum lot and the robot's 0.10 safety cap still apply.</p>
+    <div class="row"><b>NUMBER OF TRADES AT ONCE</b><span class="muted">Maximum open trades</span></div>
+    <input class="field" id="maxTrades" type="number" inputmode="numeric" min="1" max="5" step="1" value="1" aria-label="Maximum simultaneous trades">
+    <p class="muted">Choose between 1 and 5 simultaneous positions. The EA must be updated and connected for these settings to take effect.</p>
+    <button class="primary" id="saveTradeSettings" type="button">SAVE TRADING SETTINGS</button>
+    <div class="muted" id="settingsStatus" aria-live="polite"></div>
+  </div>
+</section>
 <section id="addRobot" class="view"><div class="pagehead"><div class="eyebrow">ROBOT LIBRARY</div><h1>Add Robot</h1><div class="sub">Link a robot created in your Robot Hosting Portal</div></div><div class="panel"><b>Enter robot license key</b><p class="muted">Robots are created in your portal. Enter the license key generated for that robot to link it to this app. No robot file is uploaded from your phone.</p><form id="addRobotForm"><input class="field" id="addRobotLicenseKey" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ENTER ROBOT LICENSE KEY" aria-label="Robot license key"><p class="muted" id="addRobotError" aria-live="polite"></p><button class="primary" id="linkRobotBtn" type="submit">LINK ROBOT</button></form><button class="primary" id="addRobotBack" type="button">BACK TO HOME</button></div></section>
 <section id="remove" class="view"><div class="pagehead"><div class="eyebrow">ROBOT CONTROL</div><h1>Remove</h1><div class="sub">Manage the robot linked to this workspace</div></div><div class="panel" id="linkedRobotPanel"><b id="linkedRobotTitle">Checking linked robot…</b><div id="linkedRobotDetails"><p class="muted">Loading your linked robot details.</p></div><button class="primary" id="unlinkRobotBtn" type="button">REMOVE ROBOT FROM THIS APP</button><button class="primary" id="backHome" type="button">BACK TO HOME</button><p class="muted">Removing a robot here unlinks it from this app on this device. It does not delete the robot or revoke its portal license.</p></div></section>
 </main>
@@ -555,23 +586,35 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
   </div>
 </div>
 
+<div id="tradeBubble" class="trade-bubble" hidden role="status" aria-live="polite">
+  <div class="trade-bubble-head" id="tradeBubbleHandle"><span>ALGO CONNECT · LIVE STATUS</span><button class="trade-bubble-close" id="hideTradeBubble" type="button" aria-label="Hide status">×</button></div>
+  <div class="trade-bubble-body" id="tradeBubbleBody"><div class="trade-bubble-state">ANALYSING</div>Waiting for selected pair…</div>
+</div>
 <nav class="nav"><button id="navMetaTrader"><span class="ni"><svg viewBox="0 0 32 32" width="25" height="25" aria-label="MetaTrader logo"><path d="M3 23h5V13H3zM11 23h5V7h-5zM19 23h5V3h-5z" fill="#27a8e0"/><path d="M5 10l8 4 7-7 7 3" fill="none" stroke="#74d13d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M23 8l4 2-1-4" fill="none" stroke="#74d13d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>MetaTrader</button><button id="navHome" class="active"><span class="ni">⌂</span>HOME</button><button id="navAppearance"><span class="ni">🎨</span>Appearance</button></nav>
 <script>
 const $=id=>document.getElementById(id);const ROBOT_API='https://algoconnect-api.onrender.com';let running=false;
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));$(id).classList.add('show');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));const map={home:'navHome',appearance:'navAppearance',profile:'navMetaTrader'};if(map[id])$(map[id]).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
-$('navHome').onclick=()=>show('home');$('navAppearance').onclick=()=>show('appearance');$('navMetaTrader').onclick=()=>show('profile');$('quickSettings').onclick=()=>show('appearance');$('quotesBtn').onclick=()=>{show('quotes');loadBrokerSymbols();loadChartAnalysis();};$('removeBtn').onclick=()=>{show('remove');renderLinkedRobot();};$('addRobotBtn').onclick=()=>show('addRobot');$('addRobotBack').onclick=()=>show('home');$('backHome').onclick=()=>show('home');
+$('navHome').onclick=()=>show('home');$('navAppearance').onclick=()=>show('appearance');$('navMetaTrader').onclick=()=>show('profile');$('quickSettings').onclick=()=>show('appearance');$('quotesBtn').onclick=()=>{show('quotes');loadBrokerSymbols();loadTradingSettings();};$('removeBtn').onclick=()=>{show('remove');renderLinkedRobot();};$('addRobotBtn').onclick=()=>show('addRobot');$('addRobotBack').onclick=()=>show('home');$('backHome').onclick=()=>show('home');
 async function setRobotTrading(enabled){
   const button=$('startBtn'),label=$('startText'),icon=$('playIcon');
   const key=(()=>{try{return localStorage.getItem('robotHostingLicenseKey')||''}catch(e){return ''}})();
   if(!key){alert('Link your robot license before starting.');return;}
   button.disabled=true;label.textContent=enabled?'Connecting…':'Pausing…';
   try{
+    if(enabled){
+      const statusResponse=await fetch(ROBOT_API+'/bridge/status',{headers:{'x-license-key':key,'Accept':'application/json'},cache:'no-store'});
+      const statusData=await statusResponse.json().catch(()=>({}));
+      if(!statusResponse.ok)throw new Error(statusData.detail||'Could not check MT5 status.');
+      if(!statusData.connected)throw new Error('MT5 is offline. Connect the demo EA before starting.');
+      if(!statusData.selected_symbol)throw new Error('Select and save a trading pair in Trading Setup first.');
+      await saveTradeSettings(false);
+    }
     const response=await fetch(ROBOT_API+'/bridge/control',{method:'POST',headers:{'Content-Type':'application/json','x-license-key':key,'Accept':'application/json'},body:JSON.stringify({enabled})});
     const data=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(data.detail||'Could not update the trading switch.');
     running=!!data.trading_enabled;
     label.textContent=running?'STOP':'START';icon.textContent=running?'Ⅱ':'▶';
-    alert(running?'Demo trading has been enabled. MT5 must remain connected and the EA must allow trading.':'Trading has been paused in the app.');
+    if(running){showTradeBubble();await refreshTradeBubble();}else{showTradeBubble();renderTradeBubble('PAUSED','Trading has been paused in Robot Hosting.');}
   }catch(error){
     label.textContent=running?'STOP':'START';icon.textContent=running?'Ⅱ':'▶';
     alert(error.message||'Could not contact AlgoConnect.');
@@ -660,30 +703,22 @@ $('refreshConnection')?.addEventListener('click',loadMT5Connection);
 $('navMetaTrader')?.addEventListener('click',loadMT5Connection);
 
 async function loadBrokerSymbols(){
-  const box=$('brokerSymbols'),status=$('symbolStatus');
-  if(!box||!status)return;
+  const status=$('symbolStatus');
   const key=(()=>{try{return localStorage.getItem('robotHostingLicenseKey')||''}catch(e){return ''}})();
   if(!key){status.textContent='License required';return;}
-  status.textContent='Refreshing…';
+  status.textContent='Refreshing broker symbols…';
   try{
-    const r=await fetch(ROBOT_API+'/bridge/symbols',{headers:{'x-license-key':key,'Accept':'application/json'},cache:'no-store'});
-    const d=await r.json();
-    if(!r.ok)throw new Error(d.detail||'Could not load symbols');
-    if(!d.connected||!d.symbols||!d.symbols.length){
-      status.textContent='Waiting for HFM MT5';
-      box.innerHTML='<p class="muted">'+(d.message||'Open your HFM MT5 terminal and attach the updated bridge EA.')+'</p>';
+    const response=await fetch(ROBOT_API+'/bridge/symbols',{headers:{'x-license-key':key,'Accept':'application/json'},cache:'no-store'});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.detail||'Could not load broker symbols');
+    if(!data.connected||!Array.isArray(data.symbols)||!data.symbols.length){
+      status.textContent='Waiting for connected MT5 terminal';
+      $('selectedTradingPair').innerHTML='<option value="">No broker symbols received yet</option>';
       return;
     }
-    status.textContent=d.count+' symbols · live sync';
-    box.innerHTML='';
-    await loadPairSelection(d.symbols);
-    d.symbols.forEach(name=>{
-      const row=document.createElement('div');row.className='row';
-      const b=document.createElement('b');b.textContent=name;
-      const label=document.createElement('span');label.textContent='HFM MT5';
-      row.append(b,label);box.appendChild(row);
-    });
-  }catch(e){status.textContent='Unavailable';box.innerHTML='<p class="muted">'+String(e.message||e)+'</p>';}
+    status.textContent=data.count+' broker symbols synced';
+    await loadPairSelection(data.symbols);
+  }catch(error){status.textContent=String(error.message||error);}
 }
 async function loadPairSelection(brokerSymbols){
   const select=$('selectedTradingPair'),status=$('pairStatus');
@@ -693,14 +728,13 @@ async function loadPairSelection(brokerSymbols){
   try{
     const response=await fetch(ROBOT_API+'/bridge/selection',{headers:{'x-license-key':key,'Accept':'application/json'},cache:'no-store'});
     const data=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(data.detail||'Could not load trading pair options');
-    const approved=(window.robotHostingProfile&&Array.isArray(window.robotHostingProfile.symbols))?window.robotHostingProfile.symbols:[];
-    const available=(Array.isArray(brokerSymbols)?brokerSymbols:(data.symbols||[])).filter(symbol=>approved.some(base=>symbol===base||symbol.startsWith(base)));
+    if(!response.ok)throw new Error(data.detail||'Could not load pair selection');
+    const available=(Array.isArray(brokerSymbols)?brokerSymbols:(data.symbols||[])).slice().sort();
     const current=data.selected_symbol||'';
     select.innerHTML='';
-    if(!available.length){select.innerHTML='<option value="">No approved broker symbols found</option>';status.textContent='Waiting for MT5';return;}
+    if(!available.length){select.innerHTML='<option value="">Waiting for broker symbols…</option>';status.textContent='Waiting for MT5';return;}
     const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose a trading pair';select.appendChild(placeholder);
-    available.sort().forEach(symbol=>{const option=document.createElement('option');option.value=symbol;option.textContent=symbol;select.appendChild(option);});
+    available.forEach(symbol=>{const option=document.createElement('option');option.value=symbol;option.textContent=symbol;select.appendChild(option);});
     select.value=available.includes(current)?current:'';
     status.textContent=current?'Selected: '+current:'No pair selected';
   }catch(error){status.textContent=String(error.message||error);}
@@ -716,48 +750,92 @@ $('saveTradingPair')?.addEventListener('click',async()=>{
     const data=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(data.detail||'Could not save trading pair');
     status.textContent='Selected: '+data.selected_symbol;
-    await loadChartAnalysis();
   }catch(error){status.textContent=String(error.message||error);}
   finally{button.disabled=false;}
 });
-$('refreshSymbols')?.addEventListener('click',loadBrokerSymbols);
-
-async function loadChartAnalysis(){
-  const box=$('analysisItems'),status=$('analysisStatus'),summary=$('analysisSummary');
-  if(!box||!status||!summary)return;
+async function loadTradingSettings(){
   const key=(()=>{try{return localStorage.getItem('robotHostingLicenseKey')||''}catch(e){return ''}})();
-  if(!key){status.textContent='License required';summary.textContent='Link your robot license to view analysis.';return;}
-  status.textContent='Refreshing…';
+  if(!key)return;
   try{
-    const r=await fetch(ROBOT_API+'/bridge/analysis',{headers:{'x-license-key':key,'Accept':'application/json'},cache:'no-store'});
-    const d=await r.json().catch(()=>({}));
-    if(!r.ok)throw new Error(d.detail||'Could not load chart analysis');
-    if(!d.connected||!Array.isArray(d.items)||!d.items.length){
-      status.textContent='Waiting for MT5';
-      summary.textContent=d.message||'The updated EA has not published chart analysis yet.';
-      box.innerHTML='<p class="muted">No chart readings received. Keep MT5 open with the updated EA attached.</p>';
-      return;
-    }
-    status.textContent='LIVE · '+d.count+' symbols';
-    const stamp=d.updated_at?new Date(d.updated_at).toLocaleTimeString():'just now';
-    summary.textContent='Last scan received: '+stamp+' · H1 closed-candle bias';
-    box.innerHTML='';
-    d.items.forEach(item=>{
-      const row=document.createElement('div');row.className='analysis-row';
-      const symbol=document.createElement('b');symbol.className='analysis-symbol';symbol.textContent=item.symbol;
-      const meta=document.createElement('div');meta.className='analysis-meta';
-      const tf=document.createElement('small');tf.textContent=item.timeframe+' · '+(item.status==='ANALYZED'?'Candle analysed':'Waiting for candle data');
-      const candle=document.createElement('small');candle.textContent=item.candle_time?('Closed candle: '+new Date(item.candle_time*1000).toLocaleString()):(item.note||'No candle data');
-      meta.append(tf,candle);
-      const bias=document.createElement('span');
-      bias.className='analysis-bias '+(item.direction==='BUY'?'analysis-buy':item.direction==='SELL'?'analysis-sell':'analysis-neutral');
-      bias.textContent=item.status==='ANALYZED'?(item.direction==='NEUTRAL'?'DOJI':item.direction+' BIAS'):'WAITING';
-      row.append(symbol,meta,bias);box.appendChild(row);
-    });
-  }catch(e){status.textContent='Unavailable';summary.textContent=String(e.message||e);box.innerHTML='';}
+    const response=await fetch(ROBOT_API+'/bridge/settings',{headers:{'x-license-key':key,'Accept':'application/json'},cache:'no-store'});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.detail||'Could not load trading settings');
+    $('lotSize').value=Number(data.lot_size||0.01).toFixed(2);
+    $('maxTrades').value=String(data.max_positions||1);
+    $('settingsStatus').textContent='Current settings loaded';
+  }catch(error){$('settingsStatus').textContent=String(error.message||error);}
 }
-$('refreshAnalysis')?.addEventListener('click',loadChartAnalysis);
-setInterval(()=>{if($('quotes')?.classList.contains('show'))loadChartAnalysis();},10000);
+async function saveTradeSettings(showMessage=true){
+  const key=(()=>{try{return localStorage.getItem('robotHostingLicenseKey')||''}catch(e){return ''}})();
+  const lot=Number($('lotSize').value),count=Number($('maxTrades').value);
+  if(!key)throw new Error('Link your robot license first.');
+  if(!Number.isFinite(lot)||lot<0.01||lot>0.10)throw new Error('Lot size must be between 0.01 and 0.10.');
+  if(!Number.isInteger(count)||count<1||count>5)throw new Error('Number of trades must be between 1 and 5.');
+  const response=await fetch(ROBOT_API+'/bridge/settings',{method:'POST',headers:{'Content-Type':'application/json','x-license-key':key,'Accept':'application/json'},body:JSON.stringify({lot_size:lot,max_positions:count})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.detail||'Could not save trading settings');
+  if(showMessage)$('settingsStatus').textContent='Saved · '+Number(data.lot_size).toFixed(2)+' lots · '+data.max_positions+' simultaneous trades';
+  return data;
+}
+$('saveTradeSettings')?.addEventListener('click',async()=>{
+  const button=$('saveTradeSettings');button.disabled=true;
+  try{await saveTradeSettings(true);}catch(error){$('settingsStatus').textContent=String(error.message||error);}
+  finally{button.disabled=false;}
+});
+function renderTradeBubble(state,body){
+  $('tradeBubbleBody').innerHTML='';
+  const title=document.createElement('div');title.className='trade-bubble-state';title.textContent=state;
+  const content=document.createElement('div');content.textContent=body;
+  $('tradeBubbleBody').append(title,content);
+}
+function showTradeBubble(){ $('tradeBubble').hidden=false; }
+async function refreshTradeBubble(){
+  const key=(()=>{try{return localStorage.getItem('robotHostingLicenseKey')||''}catch(e){return ''}})();
+  if(!key||$('tradeBubble').hidden)return;
+  try{
+    const response=await fetch(ROBOT_API+'/bridge/status',{headers:{'x-license-key':key,'Accept':'application/json'},cache:'no-store'});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.detail||'Status unavailable');
+    if(!data.connected){renderTradeBubble('MT5 OFFLINE','The terminal has stopped checking in. No new trades can be confirmed.');return;}
+    if(!data.trading_enabled){renderTradeBubble('PAUSED','Robot Hosting has paused new entries.');return;}
+    const pair=data.selected_symbol||'No pair selected';
+    const active=data.active_trade;
+    $('tradeBubbleBody').innerHTML='';
+    const state=document.createElement('div');state.className='trade-bubble-state';state.textContent='ANALYSING';
+    const selected=document.createElement('div');selected.className='trade-bubble-pair';selected.textContent='Selected pair: '+pair;
+    const settings=document.createElement('div');settings.textContent='Lot size: '+Number(data.lot_size||0.01).toFixed(2)+' · Max trades: '+String(data.max_positions||1);
+    $('tradeBubbleBody').append(state,selected,settings);
+    if(active&&active.symbol&&active.side){
+      const trade=document.createElement('div');trade.className='trade-bubble-trade';
+      const side=document.createElement('strong');side.className=active.side==='BUY'?'trade-bubble-buy':'trade-bubble-sell';side.textContent=active.side+' · '+active.symbol;
+      const details=document.createElement('div');
+      const digits=active.symbol.includes('JPY')?3:2;
+      details.textContent='Volume: '+Number(active.volume||0).toFixed(2)+'\nEntry: '+Number(active.entry||0).toFixed(digits)+'\nSL: '+Number(active.sl||0).toFixed(digits)+'\nTP: '+Number(active.tp||0).toFixed(digits);
+      details.style.whiteSpace='pre-line';
+      trade.append(side,details);$('tradeBubbleBody').appendChild(trade);
+    }else{
+      const waiting=document.createElement('div');waiting.className='trade-bubble-trade';waiting.textContent=Number(data.open_positions||0)>0?'Open position detected · waiting for trade details from MT5.':'No open trade yet · scanning for a setup.';
+      $('tradeBubbleBody').appendChild(waiting);
+    }
+  }catch(error){renderTradeBubble('STATUS UNAVAILABLE',String(error.message||error));}
+}
+$('hideTradeBubble')?.addEventListener('click',()=>{$('tradeBubble').hidden=true;});
+$('tradeBubbleHandle')?.addEventListener('pointerdown',event=>{
+  if(event.target.closest('button'))return;
+  const bubble=$('tradeBubble'),rect=bubble.getBoundingClientRect();
+  bubble.style.left=rect.left+'px';bubble.style.top=rect.top+'px';bubble.style.right='auto';
+  bubble.dataset.dragX=String(event.clientX-rect.left);bubble.dataset.dragY=String(event.clientY-rect.top);
+  $('tradeBubbleHandle').setPointerCapture(event.pointerId);
+});
+$('tradeBubbleHandle')?.addEventListener('pointermove',event=>{
+  const bubble=$('tradeBubble');if(!bubble.hasPointerCapture(event.pointerId))return;
+  const x=Math.max(6,Math.min(window.innerWidth-bubble.offsetWidth-6,event.clientX-Number(bubble.dataset.dragX||0)));
+  const y=Math.max(8,Math.min(window.innerHeight-bubble.offsetHeight-8,event.clientY-Number(bubble.dataset.dragY||0)));
+  bubble.style.left=x+'px';bubble.style.top=y+'px';
+});
+$('tradeBubbleHandle')?.addEventListener('pointerup',event=>{if($('tradeBubbleHandle').hasPointerCapture(event.pointerId))$('tradeBubbleHandle').releasePointerCapture(event.pointerId);});
+setInterval(()=>{if(!$('tradeBubble').hidden)refreshTradeBubble();},3000);
+
 
 
 function applyRobotProfile(robot){
