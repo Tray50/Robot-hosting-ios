@@ -84,6 +84,33 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
 #home .actions{margin-top:10px!important;transform:none!important}
 @media(max-height:740px){#home .hero-art{height:340px!important}}
 
+
+/* Larger robot artwork with three compact bubbles in one horizontal row */
+#home .hero-art{height:480px!important;aspect-ratio:auto!important;background-size:100% 100%,96% auto!important;background-position:center top,center top!important;background-repeat:no-repeat!important}
+#home .actions{position:absolute!important;top:345px!important;left:12px!important;right:12px!important;margin:0!important;transform:none!important;z-index:4;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:center!important;gap:7px!important}
+#home .start{width:100%!important;max-width:none!important;height:42px!important;min-height:42px!important;padding:4px 5px!important;gap:4px!important;border-radius:999px!important;border-width:1px!important;justify-content:center!important}
+#home .start .play{width:22px!important;height:22px!important;flex:0 0 22px!important;font-size:12px!important;border-width:1px!important}
+#home .start-copy{flex:0 1 auto!important;min-width:0}
+#home .start-copy b{font-size:11px!important;white-space:nowrap!important}
+#home .start-copy small{display:none!important}
+#home .start .chev{display:none!important}
+#home .twins{display:contents!important}
+#home .small{width:100%!important;height:42px!important;min-height:42px!important;padding:4px 5px!important;gap:4px!important;border-radius:999px!important;border-width:1px!important;justify-content:center!important;font-size:11px!important}
+#home .small .symbol{height:23px!important;width:23px!important;flex:0 0 23px!important;font-size:14px!important;border-width:1px!important}
+#home .small .chev{display:none!important}
+#home .add-robot{position:absolute!important;top:495px!important;left:16px!important;width:calc(100% - 32px)!important;margin:0!important}
+@media(max-height:740px){
+ #home .hero-art{height:430px!important;background-size:100% 100%,90% auto!important}
+ #home .actions{top:305px!important}
+ #home .add-robot{top:445px!important}
+}
+@media(max-width:360px){
+ #home .actions{left:8px!important;right:8px!important;gap:5px!important}
+ #home .start-copy b{font-size:10px!important}
+ #home .small{font-size:10px!important}
+ #home .start .play{width:19px!important;height:19px!important;flex-basis:19px!important}
+ #home .small .symbol{width:20px!important;height:20px!important;flex-basis:20px!important}
+}
 /* Float the three main controls over the robot artwork as compact glassy bubbles */
 #home{position:relative;min-height:540px}
 #home .actions{position:absolute!important;top:232px!important;left:16px!important;right:16px!important;margin:0!important;transform:none!important;z-index:4;display:flex;flex-direction:column;align-items:center;gap:0}
