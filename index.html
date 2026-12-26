@@ -78,6 +78,11 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
 .license-error{min-height:18px;margin-top:12px;color:#ff8ca7;font-size:12px}
 @keyframes licenseReveal{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 
+
+/* Give the robot artwork more breathing room above the controls */
+#home .hero-art{height:390px!important;aspect-ratio:auto!important;background-size:100% 100%,82% auto!important;background-position:center top,center top!important;background-repeat:no-repeat!important}
+#home .actions{margin-top:10px!important;transform:none!important}
+@media(max-height:740px){#home .hero-art{height:340px!important}}
 /* Compact home controls v2 - direct base sizing + cache refresh */
 #home .actions{transform:translateY(-30px)!important}
 #home .start{height:76px!important;min-height:76px;padding:9px 17px!important;gap:14px!important;border-radius:34px!important}
