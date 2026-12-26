@@ -77,6 +77,25 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
 .license-activate:active{transform:scale(.98);filter:brightness(1.15)}
 .license-error{min-height:18px;margin-top:12px;color:#ff8ca7;font-size:12px}
 @keyframes licenseReveal{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Compact home controls for a less crowded layout */
+#home .actions{transform:translateY(-30px)!important}
+#home .start{height:88px!important;min-height:88px;padding:9px 17px!important;gap:14px!important;border-radius:34px!important}
+#home .start .play{width:60px!important;height:60px!important;flex-basis:60px!important;font-size:29px!important}
+#home .start-copy b{font-size:21px!important}
+#home .start-copy small{font-size:10px!important}
+#home .twins{gap:10px!important;margin-top:14px!important}
+#home .small{height:64px!important;min-height:64px;padding:7px 11px!important;gap:8px!important;font-size:15px!important;border-radius:32px!important}
+#home .small .symbol{width:44px!important;height:44px!important;flex-basis:44px!important;font-size:26px!important}
+#home .small .chev{font-size:20px!important}
+@media(max-width:380px){
+  #home .start{height:82px!important;min-height:82px;padding:8px 13px!important;gap:11px!important}
+  #home .start .play{width:54px!important;height:54px!important;flex-basis:54px!important;font-size:26px!important}
+  #home .start-copy b{font-size:19px!important}
+  #home .small{height:60px!important;min-height:60px;padding:6px 9px!important;font-size:14px!important}
+  #home .small .symbol{width:40px!important;height:40px!important;flex-basis:40px!important;font-size:23px!important}
+}
+
 </style></head><body><main id="app">
 <header class="top"><button class="gear" id="quickSettings" aria-label="Settings">⚙</button></header>
 <section id="home" class="view show"><div class="hero-art"></div><div class="actions"><button class="start" id="startBtn"><span class="play" id="playIcon">▶</span><span class="start-copy"><b id="startText">Start Robot</b><small>Activate your trading robot</small></span><span class="chev">›</span></button><div class="twins"><button class="small" id="quotesBtn"><span class="symbol">❞</span>Quotes<span class="chev">›</span></button><button class="small" id="removeBtn"><span class="symbol">▤</span>Remove<span class="chev">›</span></button></div><button class="add-robot" id="addRobotBtn"><span class="plus">+</span>ADD ROBOT</button></div></section>
