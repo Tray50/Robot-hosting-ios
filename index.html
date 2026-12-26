@@ -560,7 +560,38 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
 const $=id=>document.getElementById(id);let running=false;
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));$(id).classList.add('show');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));const map={home:'navHome',appearance:'navAppearance',profile:'navMetaTrader'};if(map[id])$(map[id]).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
 $('navHome').onclick=()=>show('home');$('navAppearance').onclick=()=>show('appearance');$('navMetaTrader').onclick=()=>show('profile');$('quickSettings').onclick=()=>show('appearance');$('quotesBtn').onclick=()=>{show('quotes');loadBrokerSymbols();loadChartAnalysis();};$('removeBtn').onclick=()=>{show('remove');renderLinkedRobot();};$('addRobotBtn').onclick=()=>show('addRobot');$('addRobotBack').onclick=()=>show('home');$('backHome').onclick=()=>show('home');
-$('startBtn').onclick=()=>{running=!running;$('startText').textContent=running?'Robot Ready':'Start';$('playIcon').textContent=running?'Ⅱ':'▶';};
+async function setRobotTrading(enabled){
+  const button=$('startBtn'),label=$('startText'),icon=$('playIcon');
+  const key=(()=>{try{return localStorage.getItem('robotHostingLicenseKey')||''}catch(e){return ''}})();
+  if(!key){alert('Link your robot license before starting.');return;}
+  button.disabled=true;label.textContent=enabled?'Connecting…':'Pausing…';
+  try{
+    const response=await fetch(ROBOT_API+'/bridge/control',{method:'POST',headers:{'Content-Type':'application/json','x-license-key':key,'Accept':'application/json'},body:JSON.stringify({enabled})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.detail||'Could not update the trading switch.');
+    running=!!data.trading_enabled;
+    label.textContent=running?'STOP':'START';icon.textContent=running?'Ⅱ':'▶';
+    alert(running?'Demo trading has been enabled. MT5 must remain connected and the EA must allow trading.':'Trading has been paused in the app.');
+  }catch(error){
+    label.textContent=running?'STOP':'START';icon.textContent=running?'Ⅱ':'▶';
+    alert(error.message||'Could not contact AlgoConnect.');
+  }finally{button.disabled=false;}
+}
+$('startBtn').onclick=()=>setRobotTrading(!running);
+async function loadTradingSwitch(){
+  const key=(()=>{try{return localStorage.getItem('robotHostingLicenseKey')||''}catch(e){return ''}})();
+  if(!key)return;
+  try{
+    const response=await fetch(ROBOT_API+'/bridge/status',{headers:{'x-license-key':key,'Accept':'application/json'},cache:'no-store'});
+    if(!response.ok)return;
+    const data=await response.json();
+    if(typeof data.trading_enabled==='boolean'){
+      running=data.trading_enabled;
+      $('startText').textContent=running?'STOP':'START';$('playIcon').textContent=running?'Ⅱ':'▶';
+    }
+  }catch(error){console.warn('Could not load server trading state:',error);}
+}
+loadTradingSwitch();
 
 const accentPink={'#a600ff':'#df35ff','#0ea5e9':'#67d5ff','#10b981':'#6ee7b7','#f43f5e':'#fda4af','#f59e0b':'#fcd34d'};const accentHue={'#a600ff':'0deg','#0ea5e9':'125deg','#10b981':'210deg','#f43f5e':'-35deg','#f59e0b':'-105deg'};
 document.querySelectorAll('[data-accent]').forEach(b=>b.onclick=()=>{const c=b.dataset.accent;document.documentElement.style.setProperty('--purple',c);document.documentElement.style.setProperty('--pink',accentPink[c]||c);document.documentElement.style.setProperty('--art-hue',accentHue[c]||'0deg');document.querySelectorAll('[data-accent]').forEach(s=>s.classList.toggle('selected',s===b));});
