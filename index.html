@@ -202,6 +202,15 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
   #home .start .play,#home .small .symbol{width:30px!important;height:30px!important;min-width:30px!important;flex-basis:30px!important}
 }
 
+
+/* Fill the complete rounded artwork frame with the selected robot image */
+#home .hero-art{
+  background-size:100% 100%,100% 100%!important;
+  background-position:center center,center center!important;
+  background-repeat:no-repeat!important;
+  background-clip:padding-box!important;
+}
+
 </style></head><body><main id="app">
 <header class="top"><button class="gear" id="quickSettings" aria-label="Settings">⚙</button></header>
 <section id="home" class="view show"><div class="hero-art"></div><div class="actions"><button class="start" id="startBtn"><span class="play" id="playIcon">▶</span><span class="start-copy"><b id="startText">Start Robot</b><small>Activate your trading robot</small></span><span class="chev">›</span></button><div class="twins"><button class="small" id="quotesBtn"><span class="symbol">❞</span>Quotes<span class="chev">›</span></button><button class="small" id="removeBtn"><span class="symbol">▤</span>Remove<span class="chev">›</span></button></div><button class="add-robot" id="addRobotBtn"><span class="plus">+</span>ADD ROBOT</button></div></section>
