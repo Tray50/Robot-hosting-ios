@@ -115,16 +115,36 @@ $('wallpaper').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)retu
 $('clearWallpaper').onclick=()=>{$('app').style.backgroundImage='';$('app').style.backgroundSize='';$('app').style.backgroundPosition='';const hero=$('home').querySelector('.hero-art');hero.style.backgroundImage='';hero.style.backgroundSize='';hero.style.backgroundPosition='';$('wallpaper').value='';};
 
 const licenseGate=$('licenseGate'),licenseKey=$('licenseKey'),licenseError=$('licenseError');
-let licenseSaved=false;
-try{licenseSaved=!!localStorage.getItem('robotHostingLicenseKey')}catch(e){}
-if(licenseSaved)licenseGate.classList.add('hidden');
-$('licenseForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const key=licenseKey.value.trim();
-  if(!key){licenseError.textContent='Please enter your license key.';licenseKey.focus();return;}
+const ROBOT_API='https://algoconnect-api.onrender.com';
+function applyRobotProfile(robot){
+  const hero=$('home').querySelector('.hero-art');
+  let card=$('robotIdentity');
+  if(!card){card=document.createElement('div');card.id='robotIdentity';card.style.cssText='position:absolute;left:18px;right:18px;bottom:18px;z-index:2;padding:14px 16px;border:1px solid #ffffff44;border-radius:18px;background:linear-gradient(100deg,#09030ddd,#160923bb);backdrop-filter:blur(12px);box-shadow:0 0 24px #a600ff44';hero.appendChild(card);}
+  card.innerHTML='<div style="font-size:10px;letter-spacing:.18em;color:#d69aff;font-weight:800">ACTIVE ROBOT</div><div style="font-size:20px;font-weight:850;margin-top:5px">'+String(robot.name||'ROBOT').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</div><div style="font-size:10px;color:#d9c8e6;margin-top:4px">'+String(robot.strategy||'SCALPING').replaceAll('_',' ')+'</div>';
+  if(robot.image){const img='url("'+robot.image+'")';hero.style.backgroundImage='linear-gradient(180deg,#03020722 40%,#05030a 100%),'+img;hero.style.backgroundSize='cover';hero.style.backgroundPosition='center';}
+  window.robotHostingProfile=robot;
+}
+async function verifyRobotLicense(key){
+  const response=await fetch(ROBOT_API+'/license/'+encodeURIComponent(key));
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.detail||'That license key is not valid.');
+  applyRobotProfile(data);
   try{localStorage.setItem('robotHostingLicenseKey',key)}catch(e){}
   licenseError.textContent='';
   licenseGate.classList.add('hidden');
+}
+(async()=>{
+  let saved='';try{saved=localStorage.getItem('robotHostingLicenseKey')||''}catch(e){}
+  if(saved){try{await verifyRobotLicense(saved)}catch(e){try{localStorage.removeItem('robotHostingLicenseKey')}catch(x){}licenseGate.classList.remove('hidden');licenseError.textContent='Your saved license is no longer valid. Enter a valid key.'}}
+})();
+$('licenseForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const key=licenseKey.value.trim();
+  if(!key){licenseError.textContent='Please enter your license key.';licenseKey.focus();return;}
+  licenseError.textContent='Verifying license…';
+  const button=$('licenseForm').querySelector('button[type="submit"]');button.disabled=true;
+  try{await verifyRobotLicense(key)}catch(err){licenseError.textContent=err.message}
+  finally{button.disabled=false}
 });
 
 </script></body></html>
