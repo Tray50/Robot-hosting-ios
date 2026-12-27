@@ -552,9 +552,10 @@ label{display:block;color:#c7a8d8;font-size:12px;margin:14px 0 6px}.field{width:
   <div class="pagehead"><div class="eyebrow">ROBOT CONFIGURATION</div><h1>Trading Setup</h1><div class="sub">Choose exactly what your robot is allowed to trade</div></div>
   <div class="panel">
     <div class="row"><b>SELECT TRADING PAIR</b><span id="pairStatus">Waiting for MT5</span></div>
-    <p class="muted">Choose any symbol synced from your connected broker's MT5 Market Watch. The robot will trade only the exact symbol saved here.</p>
-    <select class="field" id="selectedTradingPair" aria-label="Select trading pair"><option value="">Waiting for broker symbols…</option></select>
-    <button class="primary" id="saveTradingPair" type="button">SAVE TRADING PAIR</button>
+    <p class="muted">Choose up to 4 exact symbols synced from your broker's MT5 Market Watch. The robot scans every selected pair on M1 and can enter when a setup is detected.</p>
+    <select class="field" id="selectedTradingPair" aria-label="Select up to four trading pairs" multiple size="8"><option value="">Waiting for broker symbols…</option></select>
+    <div class="muted">Select 1–4 pairs. On desktop use Ctrl-click to select more than one.</div>
+    <button class="primary" id="saveTradingPair" type="button">SAVE TRADING PAIRS</button>
     <div class="muted" id="symbolStatus" aria-live="polite">Waiting for MT5 symbol sync</div>
   </div>
   <div class="panel">
@@ -606,7 +607,8 @@ async function setRobotTrading(enabled){
       const statusData=await statusResponse.json().catch(()=>({}));
       if(!statusResponse.ok)throw new Error(statusData.detail||'Could not check MT5 status.');
       if(!statusData.connected)throw new Error('MT5 is offline. Connect the demo EA before starting.');
-      if(!statusData.selected_symbol)throw new Error('Select and save a trading pair in Trading Setup first.');
+      const selectedPairs=Array.isArray(statusData.selected_symbols)?statusData.selected_symbols:(statusData.selected_symbol?[statusData.selected_symbol]:[]);
+      if(!selectedPairs.length)throw new Error('Select and save at least one trading pair in Trading Setup first.');
       await saveTradeSettings(false);
     }
     const response=await fetch(ROBOT_API+'/bridge/control',{method:'POST',headers:{'Content-Type':'application/json','x-license-key':key,'Accept':'application/json'},body:JSON.stringify({enabled})});
@@ -731,26 +733,25 @@ async function loadPairSelection(brokerSymbols){
     const data=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(data.detail||'Could not load pair selection');
     const available=(Array.isArray(brokerSymbols)?brokerSymbols:(data.symbols||[])).slice().sort();
-    const current=data.selected_symbol||'';
+    const current=Array.isArray(data.selected_symbols)?data.selected_symbols:(data.selected_symbol?[data.selected_symbol]:[]);
     select.innerHTML='';
     if(!available.length){select.innerHTML='<option value="">Waiting for broker symbols…</option>';status.textContent='Waiting for MT5';return;}
-    const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose a trading pair';select.appendChild(placeholder);
-    available.forEach(symbol=>{const option=document.createElement('option');option.value=symbol;option.textContent=symbol;select.appendChild(option);});
-    select.value=available.includes(current)?current:'';
-    status.textContent=current?'Selected: '+current:'No pair selected';
+    available.forEach(symbol=>{const option=document.createElement('option');option.value=symbol;option.textContent=symbol;option.selected=current.includes(symbol);select.appendChild(option);});
+    status.textContent=current.length?'Selected: '+current.join(', '):'No pairs selected';
   }catch(error){status.textContent=String(error.message||error);}
 }
 $('saveTradingPair')?.addEventListener('click',async()=>{
   const key=(()=>{try{return localStorage.getItem('robotHostingLicenseKey')||''}catch(e){return ''}})();
-  const symbol=$('selectedTradingPair')?.value||'';
+  const symbols=Array.from($('selectedTradingPair')?.selectedOptions||[]).map(option=>option.value).filter(Boolean);
   const status=$('pairStatus'),button=$('saveTradingPair');
-  if(!key||!symbol){status.textContent='Choose a pair first';return;}
+  if(!key||!symbols.length){status.textContent='Choose at least one pair';return;}
+  if(symbols.length>4){status.textContent='Choose no more than 4 pairs';return;}
   button.disabled=true;status.textContent='Saving…';
   try{
-    const response=await fetch(ROBOT_API+'/bridge/selection',{method:'POST',headers:{'Content-Type':'application/json','x-license-key':key,'Accept':'application/json'},body:JSON.stringify({symbol})});
+    const response=await fetch(ROBOT_API+'/bridge/selection',{method:'POST',headers:{'Content-Type':'application/json','x-license-key':key,'Accept':'application/json'},body:JSON.stringify({symbols})});
     const data=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(data.detail||'Could not save trading pair');
-    status.textContent='Selected: '+data.selected_symbol;
+    if(!response.ok)throw new Error(data.detail||'Could not save trading pairs');
+    status.textContent='Selected: '+(data.selected_symbols||symbols).join(', ');
   }catch(error){status.textContent=String(error.message||error);}
   finally{button.disabled=false;}
 });
@@ -799,11 +800,12 @@ async function refreshTradeBubble(){
     if(!response.ok)throw new Error(data.detail||'Status unavailable');
     if(!data.connected){renderTradeBubble('MT5 OFFLINE','The terminal has stopped checking in. No new trades can be confirmed.');return;}
     if(!data.trading_enabled){renderTradeBubble('PAUSED','Robot Hosting has paused new entries.');return;}
-    const pair=data.selected_symbol||'No pair selected';
+    const pairs=Array.isArray(data.selected_symbols)?data.selected_symbols:(data.selected_symbol?[data.selected_symbol]:[]);
+    const pair=pairs.length?pairs.join(', '):'No pairs selected';
     const active=data.active_trade;
     $('tradeBubbleBody').innerHTML='';
     const state=document.createElement('div');state.className='trade-bubble-state';state.textContent='ANALYSING';
-    const selected=document.createElement('div');selected.className='trade-bubble-pair';selected.textContent='Selected pair: '+pair;
+    const selected=document.createElement('div');selected.className='trade-bubble-pair';selected.textContent='Selected pairs: '+pair;
     const settings=document.createElement('div');settings.textContent='Lot size: '+Number(data.lot_size||0.01).toFixed(2)+' · Max trades: '+String(data.max_positions||1);
     $('tradeBubbleBody').append(state,selected,settings);
     if(active&&active.symbol&&active.side){
